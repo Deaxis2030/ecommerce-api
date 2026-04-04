@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const pool = require('./db');   // ← Add this line
+const userRoutes = require('./routes/users');
 require('dotenv').config();
 
 const app = express();
@@ -11,6 +13,7 @@ app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());           // Allows us to read JSON data
 app.use(express.urlencoded({ extended: true }));
+app.use('/api/users', userRoutes);
 
 // Basic test route
 app.get('/', (req, res) => {
