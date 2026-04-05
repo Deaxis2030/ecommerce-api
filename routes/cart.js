@@ -7,6 +7,20 @@ const router = express.Router();
 // All cart routes require login
 router.use(authenticateToken);
 
+
+/**
+ * @swagger
+ * /api/cart:
+ *   get:
+ *     summary: Get user's cart
+ *     description: Retrieve the shopping cart for the logged-in user
+ *     responses:
+ *       200:
+ *         description: List of items in the cart
+ *       500:
+ *         description: Server error
+ */
+
 // GET user's cart
 router.get('/', async (req, res) => {
   try {
@@ -25,6 +39,30 @@ router.get('/', async (req, res) => {
   }
 });
 
+
+/**
+ * @swagger
+ * /api/cart:
+ *   post:
+ *     summary: Add item to cart
+ *     description: Add a product to the logged-in user's shopping cart
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               product_id:
+ *                 type: string
+ *               quantity:
+ *                 type: number
+ *     responses:
+ *       200:
+ *         description: Item added to cart
+ *       500:
+ *         description: Server error
+ */
 // ADD item to cart
 router.post('/', async (req, res) => {
   const { product_id, quantity = 1 } = req.body;
@@ -61,6 +99,27 @@ router.post('/', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+
+/**
+ * @swagger
+ * /api/cart/{productId}:
+ *   delete:
+ *     summary: Remove item from cart
+ *     description: Remove a product from the logged-in user's shopping cart
+ *     parameters:
+ *       - in: path
+ *         name: productId
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The product ID to remove from the cart
+ *     responses:
+ *       200:
+ *         description: Item removed from cart
+ *       500:
+ *         description: Server error
+ */
 
 // REMOVE item from cart
 router.delete('/:productId', async (req, res) => {

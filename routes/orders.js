@@ -6,6 +6,23 @@ const router = express.Router();
 router.use(authenticateToken);
 
 // ==================== CHECKOUT ====================
+
+
+/**
+ * @swagger
+ * /api/orders/checkout:
+ *   post:
+ *     summary: Place a new order
+ *     description: Submit a new order for the logged-in user
+ *     responses:
+ *       201:
+ *         description: Order placed successfully
+ *       400:
+ *         description: Cart is empty
+ *       500:
+ *         description: Server error
+ */
+
 // POST /api/orders/checkout
 router.post('/checkout', async (req, res) => {
   try {
@@ -62,7 +79,22 @@ router.post('/checkout', async (req, res) => {
   }
 });
 
-// ==================== ORDER HISTORY ====================
+// ==================== ORDER HISTORY ===================='
+
+
+/**
+ * @swagger
+ * /api/orders:
+ *   get:
+ *     summary: Get order history
+ *     description: Retrieve all orders for the logged-in user
+ *     responses:
+ *       200:
+ *         description: List of orders
+ *       500:
+ *         description: Server error
+ */
+
 // GET /api/orders → All orders for logged-in user
 router.get('/', async (req, res) => {
   try {
@@ -79,6 +111,30 @@ router.get('/', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+
+
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   get:
+ *     summary: Get order details
+ *     description: Retrieve details of a specific order for the logged-in user
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The order ID
+ *     responses:
+ *       200:
+ *         description: Order details
+ *       404:
+ *         description: Order not found
+ *       500:
+ *         description: Server error
+ */
 
 // GET /api/orders/:id → Details of one specific order
 router.get('/:id', async (req, res) => {

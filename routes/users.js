@@ -4,6 +4,33 @@ const pool = require('../db');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 
+
+
+/**
+ * @swagger
+ * /api/users/register:
+ *   post:
+ *     summary: Register a new user
+ *     description: Create a new user account with a unique username and email
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Username or email already exists
+ */
 // Register a new user
 router.post('/register', async (req, res) => {
   const { username, email, password } = req.body;
@@ -43,6 +70,32 @@ router.post('/register', async (req, res) => {
 });
 
 
+
+/**
+ * @swagger 
+ * /api/users/login:
+ *   post:
+ *     summary: Login a user and receive a JWT token
+ *     description: Authenticate user credentials and return a JWT token for authorized requests
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       401:
+ *         description: Invalid email or password
+ *       500:
+ *         description: Server error
+ */
 // Login user
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;

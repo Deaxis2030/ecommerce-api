@@ -6,6 +6,7 @@ const userRoutes = require('./routes/users');
 const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
 const orderRoutes = require('./routes/orders');
+const { swaggerUi, swaggerSpec } = require('./swagger');
 require('dotenv').config();
 
 const app = express();
@@ -25,6 +26,9 @@ app.use('/api/orders', orderRoutes);
 app.get('/', (req, res) => {
   res.json({ message: 'E-Commerce API is running! 🚀' });
 });
+
+// Swagger API docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
